@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Tag</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="badge" id="badge" hidden>OWNER MODE - listeners do not see this</div>
+  <header>
+    <h1>Voice Tag</h1>
+    <p id="sub"></p>
+  </header>
+
+  <div class="stage"><button class="big" id="main" data-on="false" disabled>Loading</button></div>
+  <p class="caption" id="transcript" hidden></p>
+  <button class="aibtn" id="aiBtn" hidden>AI voice</button>
+
+  <section class="owner" id="ownerBox" hidden>
+    <div class="row">
+      <button id="replay" disabled>Play</button>
+      <button id="saveWav" disabled>Download voice.wav</button>
+      <button id="saveJson">Download voice.json</button>
+      <button id="scan" hidden>Scan a tag</button>
+      <button id="write" hidden>Write tag</button>
+    </div>
+    <div class="fld">
+      <label for="srcLang">Language you speak</label>
+      <select id="srcLang"></select>
+    </div>
+    <div class="fld">
+      <label for="orig">What you said (filled in while you record in Chrome or Edge; otherwise type it)</label>
+      <textarea id="orig" rows="3"></textarea>
+    </div>
+    <div class="fld">
+      <label>Translate into</label>
+      <div class="chips" id="langPick"></div>
+    </div>
+    <button class="wide" id="translate">Translate</button>
+    <div id="trBox"></div>
+    <div class="fld">
+      <label for="aiText">AI voice message (what the AI voice says)</label>
+      <textarea id="aiText" rows="3" placeholder="Type what the AI voice should say"></textarea>
+    </div>
+    <div class="fld">
+      <label for="aiLang">AI message language</label>
+      <select id="aiLang"></select>
+    </div>
+  </section>
+
+  <section class="links" id="listen">
+    <div id="langBox"><h2>Language</h2><div class="chips" id="langs"></div></div>
+    <div><h2>Voice effect</h2><div class="chips" id="effects"></div></div>
+    <div class="ai" id="aiRow" hidden><select id="aiSel" aria-label="Choose AI voice"></select></div>
+    <div class="linkbox"><code id="curLink"></code><button id="copy">Copy link</button></div>
+  </section>
+
+  <div id="status" role="status" aria-live="polite"></div>
+  <div class="admin" id="adminInfo" hidden></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
